@@ -1,0 +1,14 @@
+
+latitude = 30.0444
+longitude = 31.2357
+timezone = "Africa/Cairo"
+
+method = "Egyptian"
+madhab = "Shafi"   # or "Hanafi" if you prefer
+
+hijri = true      # show Hijri date
+
+# Optional
+time_format = "12H" # or "12H"
+locale = "eg" # or "id"
+

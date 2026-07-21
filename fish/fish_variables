@@ -1,0 +1,6 @@
+# This file contains fish universal variable definitions.
+# VERSION: 3.0
+SETUVAR --export HYPRSHOT_DIR:/home/abdullhghaly/Pictures/Screenshots/
+SETUVAR --export XDG_PICTURES_DIR:/home/abdullhghaly/Pictures/Screenshots/
+SETUVAR __fish_initialized:4300
+SETUVAR fish_user_paths:/home/abdullhghaly/\x2ecargo/bin\x1e/home/abdullhghaly/\x2elocal/bin
