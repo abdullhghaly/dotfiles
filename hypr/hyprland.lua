@@ -8,7 +8,8 @@
 -- You can (and should!!) split this configuration into multiple files
 -- Create your files separately and then require them like this:
 require("monitors")
-------------------
+
+local colors = require("themes.catppuccin-mocha") ---
 ---- MONITORS ----
 ------------------
 
@@ -95,8 +96,9 @@ hl.config({
 		border_size = 3,
 
 		col = {
-			active_border = { colors = { "rgb(cba6f7)", "rgb(f2cdcd)" }, angle = 90 },
-			inactive_border = "rgb(313244)",
+			active_border = colors.mauve,
+			{ angle = 90 },
+			inactive_border = colors.subtext0,
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
