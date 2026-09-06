@@ -7,8 +7,9 @@
 }
 
 window#waybar {
-  /*background: transparent;*/
+  /* background: transparent; */
   background-color: @base;
+  /* background-color: #181825; */
   color: @overlay0;
   transition-property: background-color;
   transition-duration: 0.1s;
@@ -59,6 +60,7 @@ button:hover {
 #temperature,
 #wireplumber,
 #custom-bilal,
+#custom-disk,
 #tray,
 #network {
   margin-top: 2px;
@@ -132,6 +134,11 @@ window#waybar.empty #window {
 #network {
   color: @yellow;
   border-bottom: 2px solid @yellow;
+}
+
+#custom-disk {
+  color: @green;
+  border-bottom: 2px solid @green;
 }
 
 /* If workspaces is the leftmost module, omit left margin */

@@ -83,7 +83,7 @@ bindsym $mod+b exec zen-browser
 bindsym $mod+q kill
 
 # power menu
-bindsym $mod+BackSpace exec rofi-power-menu
+bindsym $mod+Shift+BackSpace exec rofi-power-menu
 
 # start dmenu (a program launcher)
 #bindsym $mod+d exec --no-startup-id dmenu_run

@@ -6,7 +6,7 @@ fish_config theme choose Catppuccin-Mocha --color-theme=dark
 
 set fish_greeting
 
-set EDITOR vim
+set EDITOR nvim
 
 fish_add_path ~/.local/bin
 fish_add_path ~/.cargo/bin

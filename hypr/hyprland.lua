@@ -9,7 +9,7 @@
 -- Create your files separately and then require them like this:
 require("monitors")
 
-local colors = require("themes.catppuccin-mocha") ---
+local colors = require("themes.catppuccin-mocha")
 ---- MONITORS ----
 ------------------
 
@@ -46,12 +46,13 @@ local vnc = "pgrep wayvnc && killall wayvnc || wayvnc -o VNC 0.0.0.0 5900 & \
 --
 hl.on("hyprland.start", function()
 	--   hl.exec_cmd(terminal)
+	hl.exec_cmd("dunst")
+	hl.exec_cmd("waypaper --restore --backend awww")
+	hl.exec_cmd("waybar")
 	hl.exec_cmd("blueman-applet")
 	hl.exec_cmd("nm-applet")
 	hl.exec_cmd("hypridle")
-	hl.exec_cmd("waypaper --restore --backend awww")
-	hl.exec_cmd("waybar")
-	--	hl.exec_cmd("qs -c noctalia-shell")
+	hl.exec_cmd("clipster -d")
 end)
 
 -------------------------------
@@ -112,7 +113,7 @@ hl.config({
 
 	decoration = {
 		rounding = 10,
-		rounding_power = 2,
+		rounding_power = 0,
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
@@ -122,7 +123,7 @@ hl.config({
 			enabled = true,
 			range = 4,
 			render_power = 3,
-			color = 0xee1a1a1a,
+			{ color = 0xee1a1a1a },
 		},
 
 		blur = {
@@ -276,7 +277,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind("CTRL + SHIFT + P", hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind(" + Print", hl.dsp.exec_cmd("hyprshot -m output -m DP-3"))
-hl.bind(mainMod .. " + BackSpace", hl.dsp.exec_cmd("rofi-power-menu"))
+hl.bind(mainMod .. " + SHIFT + BackSpace", hl.dsp.exec_cmd("rofi-power-menu"))
 hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
@@ -300,6 +301,12 @@ for i = 1, 10 do
 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
+-- Move window left/right/up/down
+hl.bind(mainMod .. " + CTRL + Left", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + CTRL + Right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + CTRL + Up", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + CTRL + Down", hl.dsp.window.move({ direction = "down" }))
+
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
@@ -307,6 +314,9 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind(mainMod .. " + CTRL + SHIFT + Left", hl.dsp.window.move({ workspace = "e+1" }))
+hl.bind(mainMod .. " + CTRL + SHIFT + Right", hl.dsp.window.move({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
@@ -387,7 +397,7 @@ local suppressMaximizeRule = hl.window_rule({
 
 	suppress_event = "maximize",
 })
--- suppressMaximizeRule:set_enabled(false)
+suppressMaximizeRule:set_enabled(false)
 
 hl.window_rule({
 	-- Fix some dragging issues with XWayland

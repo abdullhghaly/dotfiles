@@ -1,9 +1,10 @@
 {
   "output": "DP-3",
-  "position": "top",
+  "position": "bottom",
   "modules-left": [
     "cpu",
     "temperature",
+    "custom/disk",
     "memory",
     "network",
     "mpd",
@@ -16,9 +17,17 @@
     "custom/bilal",
     "hyprland/language",
     "tray",
-    "pulseaudio",
     "clock"
   ],
+
+  "custom/disk": {
+    "exec": "diskio.sh",
+    "interval": 1,
+    "return-type": "json",
+    "format": "{text}",
+    "tooltip": true
+  },
+
   "hyprland/window": {
     "format": "{initialTitle}"
   },
@@ -40,12 +49,12 @@
     "format": "{short}"
   },
   "clock": {
-    "format": " {:%A %p %I:%M:%S}",
+    "format": " {:%a %dd %p %I:%M:%S}",
     "format-alt": "󰃭 {:%A %Y/%m/%d}",
     "tooltip-format": "<span size='9pt' font='Jetbrains Nerd Font'>{calendar}</span>",
     "interval": 1,
     "calendar": {
-      "mode": "week",
+      "mode": "month",
       "mode-mon-col": 3,
       "weeks-pos": "right",
       "on-scroll": 1,
@@ -105,7 +114,7 @@
     "critical-threshold": 80,
     "format": "{temperatureC}°C",
     "format-critical": "{temperatureC}°C 🔥",
-    "tooltip-format": "Package: {temperatureC,hwmon1/temp1_input}°C\nCore0: {temperatureC,hwmon1/temp2_input}°C\nCore1: {temperatureC,hwmon1/temp3_input}°C\nCore2: {temperatureC,hwmon1/temp4_input}°C\nCore3: {temperatureC,hwmon1/temp5_input}°C"
+ //   "tooltip-format": "Package: {temperatureC,hwmon1/temp1_input}°C\nCore0: {temperatureC,hwmon1/temp2_input}°C\nCore1: {temperatureC,hwmon1/temp3_input}°C\nCore2: {temperatureC,hwmon1/temp4_input}°C\nCore3: {temperatureC,hwmon1/temp5_input}°C"
   },
   "mpd": {
     "format": "{stateIcon} {randomIcon}{repeatIcon}  {volume}%",
