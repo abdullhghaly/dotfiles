@@ -1,5 +1,5 @@
-{
-  "output": "DP-3",
+[{
+  "output": ["DP-3"],
   "position": "bottom",
   "modules-left": [
     "cpu",
@@ -113,7 +113,7 @@
     ],
     "critical-threshold": 80,
     "format": "{temperatureC}°C",
-    "format-critical": "{temperatureC}°C 🔥",
+    "format-critical": "{temperatureC}°C 🔥"
  //   "tooltip-format": "Package: {temperatureC,hwmon1/temp1_input}°C\nCore0: {temperatureC,hwmon1/temp2_input}°C\nCore1: {temperatureC,hwmon1/temp3_input}°C\nCore2: {temperatureC,hwmon1/temp4_input}°C\nCore3: {temperatureC,hwmon1/temp5_input}°C"
   },
   "mpd": {
@@ -134,4 +134,101 @@
     "tooltip-format": "MPD (connected)",
     "tooltip-format-disconnected": "MPD (disconnected)"
   }
+},
+{
+  "output": ["VNC"],
+  "position": "top",
+  "modules-left": [
+    "cpu",
+    "memory",
+    "network",
+    "mpd",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "custom/bilal",
+    "hyprland/language",
+    "clock"
+  ],
+  "hyprland/window": {
+    "format": "{initialTitle}"
+  },
+  "cpu": {
+    "interval": 1,
+    "format": " {usage}%",
+    "max-length": 10
+  },
+  "memory": {
+    "interval": 30,
+    "format": " {}%",
+    "max-length": 10
+  },
+  "hyprland/language": {
+    "format": "{short}"
+  },
+  "clock": {
+    "format": " {:%a %dd %p %I:%M:%S}",
+    "format-alt": "󰃭 {:%A %Y/%m/%d}",
+    "tooltip-format": "<span size='9pt' font='Jetbrains Nerd Font'>{calendar}</span>",
+    "interval": 1,
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "on-click-right": "mode",
+      "format": {
+        "months": "<span foreground='#ffead3'><b>{}</b></span>",
+        "days": "<span foreground='#ecc6d9'><b>{}</b></span>",
+        "weeks": "<span foreground='#99ffdd'><b>W{}</b></span>",
+        "weekdays": "<span foreground='#ffcc66'><b>{}</b></span>",
+        "today": "<span foreground='#ff6699'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-click-forward": "tz_up",
+      "on-click-backward": "tz_down",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+  "network": {
+    "format": "{bandwidthTotalBytes} 󰈀",
+    "format-alt": "{bandwidthDownBits} {bandwidthUpBits}",
+    "format-disconnected": "<span size='13000' foreground='#f5e0dc'>  </span>Disconnected",
+    "tooltip-format": "{ifname} via {gwaddr}",
+    "interval": 1
+  },
+  "custom/bilal": {
+    "exec": "bilal-waybar",
+    "return-type": "json",
+    "interval": 60,
+    "format": "{text}",
+    "tooltip": true,
+    "signal": 5,
+    "on-click": "bilal-waybar toggle; pkill -RTMIN+5 waybar"
+  },
+  "mpd": {
+    "format": "{stateIcon} {randomIcon}{repeatIcon}  {volume}%",
+    "format-disconnected": "Disconnected",
+    "format-stopped": "",
+    "interval": 1,
+    "random-icons": {
+      "on": ""
+    },
+    "repeat-icons": {
+      "on": ""
+    },
+    "state-icons": {
+      "paused": "",
+      "playing": ""
+    },
+    "tooltip-format": "MPD (connected)",
+    "tooltip-format-disconnected": "MPD (disconnected)"
+  }
 }
+]
