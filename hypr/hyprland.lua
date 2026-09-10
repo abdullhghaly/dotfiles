@@ -97,9 +97,9 @@ hl.config({
 		border_size = 3,
 
 		col = {
-			active_border = colors.mauve,
+			active_border = "rgb(ebdbb2)",
 			{ angle = 90 },
-			inactive_border = colors.subtext0,
+			inactive_border = "rgb(272727)",
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps

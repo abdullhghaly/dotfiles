@@ -39,6 +39,7 @@ exec_always --no-startup-id waypaper --restore --backend feh
 #exec_always --no-startup-id picom
 exec_always --no-startup-id ~/.config/polybar/launch_polybar.sh
 exec_always --no-startup-id setxkbmap -layout us,eg -option grp:win_space_toggle
+exec_always --no-startup-id copyq
 
 
 exec_always --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Tapping Enabled" 1
@@ -46,6 +47,9 @@ exec_always --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinp
 exec_always --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Scroll Method Enabled" 0, 1, 0
 
 default_border pixel 3
+default_floating_border pixel 3
+for_window [class=".*"] border pixel 3
+
 
 
 # Use pactl to adjust volume in PulseAudio.
@@ -67,11 +71,15 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
-bindsym $mod+t exec i3-sensible-terminal
+# bindsym $mod+Return exec i3-sensible-terminal
+# bindsym $mod+t exec i3-sensible-terminal
+bindsym $mod+Return exec ghostty
+bindsym $mod+t exec ghostty
+
+bindsym $mod+c exec --no-startup-id copyq toggle
 
 # start music player
-bindsym $mod+m exec xfce4-terminal -e ncmpcpp
+bindsym $mod+m exec ghostty -e ncmpcpp
 
 # start a file manager
 bindsym $mod+e exec pcmanfm
@@ -81,6 +89,9 @@ bindsym $mod+b exec zen-browser
 
 # kill focused window
 bindsym $mod+q kill
+
+# screen short
+bindsym $mod+p exec --no-startup-id maim -s ~/Pictures/Screenshots/$(date +%s).png | xclip -selection clipboard -t image/png
 
 # power menu
 bindsym $mod+Shift+BackSpace exec rofi-power-menu
@@ -224,41 +235,48 @@ bindsym $mod+r mode "resize"
 
 
 # Gaps
-gaps inner 5
+gaps inner 4
 gaps outer 2
 
-# Colorscheme catppuccin-mocha
-set $rosewater #f5e0dc
-set $flamingo #f2cdcd
-set $pink #f5c2e7
-set $mauve #cba6f7
-set $red #f38ba8
-set $maroon #eba0ac
-set $peach #fab387
-set $yellow #f9e2af
-set $green #a6e3a1
-set $teal #94e2d5
-set $sky #89dceb
-set $sapphire #74c7ec
-set $blue #89b4fa
-set $lavender #b4befe
-set $text #cdd6f4
-set $subtext1 #bac2de
-set $subtext0 #a6adc8
-set $overlay2 #9399b2
-set $overlay1 #7f849c
-set $overlay0 #6c7086
-set $surface2 #585b70
-set $surface1 #45475a
-set $surface0 #313244
-set $base #1e1e2e
-set $mantle #181825
-set $crust #11111b
+# nurmuhammedjoy Gruvbox theme
+client.focused          #f7f3fa #f7f3fa #f7f3fa #f7f3fa #f7f3fa
+client.unfocused        #2B2D2D #2B2D2D #ebddd2 #ebddd2 #ebddd2
+client.focused_inactive #1F2121 #1F2121 #161819 #161819 #161819
 
-# target                 title     bg    text   indicator  border
-client.focused           $lavender $base $text  $rosewater $lavender
-client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
-client.unfocused         $overlay0 $base $text  $rosewater $overlay0
-client.urgent            $peach    $base $peach $overlay0  $peach
-client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
-client.background        $base
+client.urgent           #E78A4E #E78A4E #ffffff #ffffff #ffffff
+
+# # Colorscheme catppuccin-mocha
+# set $rosewater #f5e0dc
+# set $flamingo #f2cdcd
+# set $pink #f5c2e7
+# set $mauve #cba6f7
+# set $red #f38ba8
+# set $maroon #eba0ac
+# set $peach #fab387
+# set $yellow #f9e2af
+# set $green #a6e3a1
+# set $teal #94e2d5
+# set $sky #89dceb
+# set $sapphire #74c7ec
+# set $blue #89b4fa
+# set $lavender #b4befe
+# set $text #cdd6f4
+# set $subtext1 #bac2de
+# set $subtext0 #a6adc8
+# set $overlay2 #9399b2
+# set $overlay1 #7f849c
+# set $overlay0 #6c7086
+# set $surface2 #585b70
+# set $surface1 #45475a
+# set $surface0 #313244
+# set $base #1e1e2e
+# set $mantle #181825
+# set $crust #11111b
+#
+# # target                 title     bg    text   indicator  border
+# client.focused           $lavender $base $text  $rosewater $lavender
+# client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
+# client.unfocused         $overlay0 $base $text  $rosewater $overlay0
+# client.urgent            $peach    $base $peach $overlay0  $peach
+# client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
+# client.background        $base
