@@ -13,6 +13,7 @@
   ],
   "modules-right": [
     "custom/bilal",
+    "pulseaudio",
     "hyprland/language",
     "tray",
     "clock"

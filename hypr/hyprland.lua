@@ -9,7 +9,7 @@
 -- Create your files separately and then require them like this:
 require("monitors")
 
-local colors = require("themes.catppuccin-mocha")
+-- local colors = require("themes.catppuccin-mocha")
 ---- MONITORS ----
 ------------------
 
@@ -27,13 +27,13 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal = "ghostty"
-local fileManager = "pcmanfm"
+local fileManager = "thunar"
 local menu = "rofi -show drun"
 local browser = "zen-browser"
 local lockscreen = "hyprlock"
 local music = "ghostty -e ncmpcpp"
-local vnc = "pgrep wayvnc && killall wayvnc || wayvnc -o VNC 0.0.0.0 5900 & \
-             pgrep wayvnc && dunstify 'VNC dead' -r 999 || dunstify 'VNC running' -r 999"
+-- local vnc = "pgrep wayvnc && killall wayvnc || wayvnc -o VNC 0.0.0.0 5900 & \
+--              pgrep wayvnc && dunstify 'VNC dead' -r 999 || dunstify 'VNC running' -r 999"
 
 -------------------
 ---- AUTOSTART ----
@@ -49,7 +49,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("dunst")
 	hl.exec_cmd("waypaper --restore --backend awww")
 	hl.exec_cmd("waybar")
-	hl.exec_cmd("blueman-applet")
+	-- hl.exec_cmd("blueman-applet")
 	hl.exec_cmd("nm-applet")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("clipster -d")
@@ -112,8 +112,8 @@ hl.config({
 	},
 
 	decoration = {
-		rounding = 10,
-		rounding_power = 0,
+		rounding = 0,
+		rounding_power = 1,
 
 		-- Change transparency of focused and unfocused windows
 		active_opacity = 1.0,
@@ -265,14 +265,14 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 --local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(
-	mainMod .. " + Delete",
+	mainMod .. " + SHIFT + Delete",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(music))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lockscreen))
-hl.bind("ALT + CTRL + V", hl.dsp.exec_cmd(vnc))
+-- hl.bind("ALT + CTRL + V", hl.dsp.exec_cmd(vnc))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind("CTRL + SHIFT + P", hl.dsp.exec_cmd("hyprshot -m window"))

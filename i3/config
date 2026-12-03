@@ -34,7 +34,8 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 
-exec_always --no-startup-id xrandr --output LVDS-1 --off --output VGA-1 --primary --mode 1280x800 --pos 0x0 --rotate normal --output SVIDEO-1 --off
+# exec_always --no-startup-id xrandr --output LVDS-1 --off --output VGA-1 --primary --mode 1280x800 --pos 0x0 --rotate normal --output SVIDEO-1 --off
+exec_always --no-startup-id ~/.screenlayout/i3moniter.sh
 exec_always --no-startup-id waypaper --restore --backend feh
 #exec_always --no-startup-id picom
 exec_always --no-startup-id ~/.config/polybar/launch_polybar.sh
@@ -82,7 +83,7 @@ bindsym $mod+c exec --no-startup-id copyq toggle
 bindsym $mod+m exec ghostty -e ncmpcpp
 
 # start a file manager
-bindsym $mod+e exec pcmanfm
+bindsym $mod+e exec thunar
 
 # start a web browser
 bindsym $mod+b exec zen-browser
